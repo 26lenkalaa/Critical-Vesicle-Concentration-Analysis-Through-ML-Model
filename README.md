@@ -96,16 +96,6 @@ layout can be described in a few lines, group typing (`series`, `replicate`, or
 `baseline`) so replicate and control wells stop being forced through breakpoint fitting,
 and a statistical auto-segmentation fallback for files with no known plate map at all.
 
-## Automating the pipeline and adding an AI review step
-
-The pipeline was then wired into GitHub Actions, so pushing a new spectrum CSV into
-`data/` triggers the full pipeline automatically and commits the results back to the
-repository, with no manual steps required. An optional layer was added that sends only
-derived summary statistics, never raw spectra, to the Claude API to flag anything
-statistically suspicious and give a plain-language read of each result. This step is
-deliberately non-blocking: if no API key is configured, the deterministic analysis still
-runs and completes normally.
-
 ## The supervised-learning experiment
 
 Most recently, a supervised classifier was added as an explicit experiment rather than a
@@ -142,20 +132,19 @@ substitute for one.
 pip install -r requirements.txt
 ```
 
-Core dependencies: pandas, numpy, matplotlib, scikit-learn, scipy, pyyaml. The optional
-AI review step additionally requires the `anthropic` package and an `ANTHROPIC_API_KEY`.
+Dependencies: pandas, numpy, matplotlib, scikit-learn, scipy, pyyaml.
 
 ## Usage
 
 ```
-python analyze.py data/your_file.csv --plate-map plate_maps/cvc_project.yaml --use-ai
-python analyze.py data/your_file.csv --use-ai   # no known plate map, auto-segmented
+python analyze.py data/your_file.csv --plate-map plate_maps/cvc_project.yaml
+python analyze.py data/your_file.csv   # no known plate map, auto-segmented
 ```
 
 ## Files
 
 - `analyze.py`, `cvc_core.py` — the current pipeline: cleaning, ratio calculation,
-  grouping, R-squared breakpoint detection, optional AI review
+  grouping, R-squared breakpoint detection
 - `plate_maps/cvc_project.yaml` — the confirmed plate layout for this project's
   formulation-comparison plate
 - `automatedAnalysis.py` (supervised-learning version) — the logistic regression
@@ -165,9 +154,6 @@ python analyze.py data/your_file.csv --use-ai   # no known plate map, auto-segme
   per-file scripts (`sample15_absorbance_analysis.py`, `sample26_absorbance_analysis.py`),
   the first draft scripts (`first_drafts/`), and the original K-means/sigmoid automation
   attempt (`kmeans_sigmoid_automation.py`)
-- `.github/workflows/analyze.yml` — runs the pipeline on every push to `data/` and
-  commits the results back; set an `ANTHROPIC_API_KEY` repository secret to enable the
-  AI review step
 - `data/` — input CSVs
 - `results/` — generated reports and plots (`report.md`, `report.json`, `ratios.csv`,
   `series.png` per input file, plus `cvc_supervised.png` from the classifier experiment)

@@ -53,7 +53,3 @@ _flat across all nine wells by design (control group)_
 | 6 | H08 | 0.3205 |
 | 7 | H09 | 0.3297 |
 | 8 | H10 | 0.339 |
-
-## AI review
-
-_skipped: no ANTHROPIC_API_KEY configured_

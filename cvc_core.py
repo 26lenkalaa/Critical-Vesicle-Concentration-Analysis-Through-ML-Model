@@ -9,15 +9,12 @@ Pipeline:
     build_groups       -> groups from a YAML plate map, or auto-segmentation
     analyze_groups     -> per-group results (R^2 breakpoint for series,
                           spread for replicates, flatness for baselines)
-    ai_review          -> optional, non-blocking Claude review of the
-                          derived summary statistics (never raw spectra)
 
 See README.md for why each of these steps looks the way it does.
 """
 
 from __future__ import annotations
 
-import json
 import os
 import re
 
@@ -32,7 +29,6 @@ BLANK_SIGNAL_MAX = 0.01      # wells whose whole spectrum stays below this have 
 R2_MIN = 0.90                # an R^2 below this is a breakpoint regardless of history
 R2_DROP = 0.02               # a drop this large below the best R^2 so far is a breakpoint
 REPLICATE_CV_MAX = 0.15      # replicate groups with a higher CV get flagged
-AI_MODEL = "claude-opus-5-5"
 # ------------------------------------------------------------------------
 
 WELL_ID_RE = re.compile(r"\(([A-H])(\d{1,2})\)")
@@ -363,56 +359,3 @@ def run_analysis(csv_path: str, plate_map_path: str | None = None,
         "well_ratios": {well_id(c) or c: round(float(v), 4) for c, v in ratios.items()},
         "groups": analyze_groups(groups, ratios),
     }
-
-
-# ============================ AI review ================================
-
-AI_SYSTEM_PROMPT = """You review automated results from a critical vesicle/micelle \
-concentration (CVC) analysis of plate-reader absorbance spectra measured with a \
-ratiometric dye. You receive only derived summary statistics as JSON: per-well \
-high/low absorbance ratios, plate-map groups, and R^2 deviation-from-linearity \
-breakpoints. Concentrations are not confirmed, so breakpoints are given as well \
-positions, never mM.
-
-For each group, give a plain-language read of the result in one or two sentences, \
-and point out anything statistically suspicious (non-monotonic series, outlier \
-wells, weak breakpoints, noisy replicates). Do not restate every number. Keep the \
-whole review under 300 words, as Markdown bullets grouped by group name."""
-
-
-def ai_review(report: dict) -> dict:
-    """Ask Claude for a plain-language review of the derived statistics.
-
-    Deliberately non-blocking: if the `anthropic` package or credentials are
-    missing, or the request fails, the deterministic report is unaffected and
-    the reason is recorded instead.
-    """
-    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
-        return {"status": "skipped", "reason": "no ANTHROPIC_API_KEY configured"}
-    try:
-        import anthropic
-    except ImportError:
-        return {"status": "skipped", "reason": "anthropic package not installed"}
-
-    summary = {k: report[k] for k in ("file", "grouping", "wavelengths_nm",
-                                      "ungrouped_wells", "groups")}
-    try:
-        client = anthropic.Anthropic()
-        response = client.beta.messages.create(
-            model=AI_MODEL,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "medium"},
-            system=AI_SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": json.dumps(summary, indent=2)}],
-        )
-    except anthropic.APIStatusError as e:
-        return {"status": "error", "reason": f"API error {e.status_code}: {e.message}"}
-    except anthropic.APIConnectionError as e:
-        return {"status": "error", "reason": f"connection error: {e}"}
-
-    if response.stop_reason == "refusal":
-        return {"status": "error", "reason": "model declined the request"}
-    text = "".join(b.text for b in response.content if b.type == "text").strip()
-    return {"status": "ok", "model": response.model, "review": text}

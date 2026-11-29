@@ -141,9 +141,5 @@
       "flags": [],
       "summary": "baseline: mean ratio 0.5723"
     }
-  ],
-  "ai_review": {
-    "status": "skipped",
-    "reason": "no ANTHROPIC_API_KEY configured"
-  }
+  ]
 }

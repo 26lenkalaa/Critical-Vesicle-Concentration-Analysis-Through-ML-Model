@@ -160,9 +160,5 @@
       ],
       "summary": "incomplete series (wells missing from this file); breakpoint not fit"
     }
-  ],
-  "ai_review": {
-    "status": "skipped",
-    "reason": "no ANTHROPIC_API_KEY configured"
-  }
+  ]
 }

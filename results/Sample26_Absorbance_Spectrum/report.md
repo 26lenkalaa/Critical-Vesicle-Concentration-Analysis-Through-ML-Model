@@ -55,7 +55,3 @@ _continues past B09 into rows that were never uploaded_
 | 1 | B07 | 5.4856 |
 | 2 | B08 | 5.7172 |
 | 3 | B09 | 0.3202 |
-
-## AI review
-
-_skipped: no ANTHROPIC_API_KEY configured_
