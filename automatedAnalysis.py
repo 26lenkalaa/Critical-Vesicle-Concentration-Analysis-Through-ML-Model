@@ -6,6 +6,8 @@ from the two confirmed dilution series in this project, then applies it
 back to those series as a sanity check.
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -17,7 +19,8 @@ from sklearn.pipeline import make_pipeline
 LOW_RANGE = (400, 530)
 HIGH_RANGE = (400, 600)
 BASELINE_WAVELENGTH = 600
-OUTPUT_PLOT_PATH = "cvc_supervised.png"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+OUTPUT_PLOT_PATH = os.path.join("results", "cvc_supervised.png")
 # ----------------------------------------------------------------------
 
 
@@ -98,7 +101,7 @@ def build_training_set():
     anyone auditing where a label came from."""
     X, y, meta = [], [], []
     for series in TRAINING_SERIES:
-        df = load_spectrum(series["csv"])
+        df = load_spectrum(os.path.join(DATA_DIR, series["csv"]))
         ratios = compute_well_ratios(df)
         for i, well in enumerate(series["wells_low_to_high"]):
             label = 0 if i < series["breakpoint_index"] else 1
@@ -165,6 +168,7 @@ def plot_training_data(X, y, meta, model, out_path=OUTPUT_PLOT_PATH):
               "circle=Sample26 (high-confidence labels), square=Sample15 (low-confidence labels)\n"
               "blue=below CVC, red=above CVC")
     plt.tight_layout()
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     plt.savefig(out_path, dpi=150)
     print(f"\nPlot saved to {out_path}")
 
@@ -183,7 +187,7 @@ def main():
 
     print("\nPredicted breakpoint on each training series:")
     for series in TRAINING_SERIES:
-        df = load_spectrum(series["csv"])
+        df = load_spectrum(os.path.join(DATA_DIR, series["csv"]))
         ratios = compute_well_ratios(df)
         ratio_seq = [ratios[w] for w in series["wells_low_to_high"]]
         preds, probs, bp_idx = predict_breakpoint(model, ratio_seq)

@@ -162,7 +162,12 @@ python analyze.py data/your_file.csv --use-ai   # no known plate map, auto-segme
   experiment described above, kept separate from the main pipeline since it is a proof
   of concept, not a production method
 - `legacy/` — every earlier version of this pipeline, kept for history: the first
-  per-file scripts, the first draft scripts, and the original K-means/sigmoid automation
-  attempt
+  per-file scripts (`sample15_absorbance_analysis.py`, `sample26_absorbance_analysis.py`),
+  the first draft scripts (`first_drafts/`), and the original K-means/sigmoid automation
+  attempt (`kmeans_sigmoid_automation.py`)
+- `.github/workflows/analyze.yml` — runs the pipeline on every push to `data/` and
+  commits the results back; set an `ANTHROPIC_API_KEY` repository secret to enable the
+  AI review step
 - `data/` — input CSVs
-- `results/` — generated reports and plots
+- `results/` — generated reports and plots (`report.md`, `report.json`, `ratios.csv`,
+  `series.png` per input file, plus `cvc_supervised.png` from the classifier experiment)

@@ -1,0 +1,168 @@
+{
+  "file": "Sample26_Absorbance_Spectrum.csv",
+  "plate_map": "cvc_project.yaml",
+  "grouping": "plate_map",
+  "wavelengths_nm": {
+    "low": 503,
+    "high": 565,
+    "baseline": 600,
+    "auto_selected": {
+      "low": 497,
+      "high": 567
+    }
+  },
+  "excluded_wells": [
+    "B10"
+  ],
+  "no_dye_wells": [
+    "B10"
+  ],
+  "ungrouped_wells": [],
+  "well_ratios": {
+    "A01": 5.3839,
+    "A02": 5.1917,
+    "A03": 5.5854,
+    "A04": 5.7449,
+    "A05": 5.7227,
+    "A06": 5.7422,
+    "A07": 5.877,
+    "A08": 5.7816,
+    "A09": 5.5554,
+    "A10": 5.5407,
+    "A11": 5.301,
+    "A12": 5.1705,
+    "B01": 4.3286,
+    "B02": 3.7576,
+    "B03": 2.2761,
+    "B04": 1.1681,
+    "B05": 0.4099,
+    "B06": 0.3372,
+    "B07": 5.4856,
+    "B08": 5.7172,
+    "B09": 0.3202
+  },
+  "groups": [
+    {
+      "name": "rows_AB_replicates",
+      "type": "replicate",
+      "wells": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "incomplete": false,
+      "missing_wells": [],
+      "note": null,
+      "source": "plate_map",
+      "ratios": [
+        5.3839,
+        5.1917,
+        5.5854,
+        5.7449,
+        5.7227,
+        5.7422,
+        5.877
+      ],
+      "mean_ratio": 5.6068,
+      "sd_ratio": 0.2402,
+      "flags": [],
+      "cv": 0.0428,
+      "summary": "replicates: mean ratio 5.6068, CV 4.3%"
+    },
+    {
+      "name": "original_concentrations_highprob_replace_smi5",
+      "type": "series",
+      "wells": [
+        "B05",
+        "B04",
+        "B03",
+        "B02",
+        "B01",
+        "A12",
+        "A11",
+        "A10",
+        "A09",
+        "A08"
+      ],
+      "incomplete": false,
+      "missing_wells": [],
+      "note": null,
+      "source": "plate_map",
+      "ratios": [
+        0.4099,
+        1.1681,
+        2.2761,
+        3.7576,
+        4.3286,
+        5.1705,
+        5.301,
+        5.5407,
+        5.5554,
+        5.7816
+      ],
+      "mean_ratio": 3.929,
+      "sd_ratio": 1.9728,
+      "flags": [],
+      "breakpoint_index": 6,
+      "r2_trace": [
+        {
+          "index": 2,
+          "r2": 0.9884
+        },
+        {
+          "index": 3,
+          "r2": 0.9794
+        },
+        {
+          "index": 4,
+          "r2": 0.9834
+        },
+        {
+          "index": 5,
+          "r2": 0.9863
+        },
+        {
+          "index": 6,
+          "r2": 0.9644
+        }
+      ],
+      "best_pre_transition_r2": 0.9884,
+      "confidence": "high",
+      "summary": "transition between well A12 (index 5) and well A11 (index 6)"
+    },
+    {
+      "name": "rows_AB_partial_series",
+      "type": "series",
+      "wells": [
+        "B06",
+        "B07",
+        "B08",
+        "B09"
+      ],
+      "incomplete": true,
+      "missing_wells": [],
+      "note": "continues past B09 into rows that were never uploaded",
+      "source": "plate_map",
+      "ratios": [
+        0.3372,
+        5.4856,
+        5.7172,
+        0.3202
+      ],
+      "mean_ratio": 2.9651,
+      "sd_ratio": 3.0457,
+      "flags": [
+        "wells B07, B08 read as shifted (high-ratio) inside an otherwise low group; check these wells on the plate"
+      ],
+      "summary": "incomplete series (wells missing from this file); breakpoint not fit"
+    }
+  ],
+  "ai_review": {
+    "status": "skipped",
+    "reason": "no ANTHROPIC_API_KEY configured"
+  }
+}

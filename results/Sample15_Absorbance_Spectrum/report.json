@@ -1,0 +1,149 @@
+{
+  "file": "Sample15_Absorbance_Spectrum.csv",
+  "plate_map": "cvc_project.yaml",
+  "grouping": "plate_map",
+  "wavelengths_nm": {
+    "low": 503,
+    "high": 565,
+    "baseline": 600,
+    "auto_selected": {
+      "low": 496,
+      "high": 567
+    }
+  },
+  "excluded_wells": [],
+  "no_dye_wells": [],
+  "ungrouped_wells": [],
+  "well_ratios": {
+    "G01": 6.4129,
+    "G02": 6.5569,
+    "G03": 6.4125,
+    "G04": 5.7322,
+    "G05": 5.5511,
+    "G06": 5.5441,
+    "G07": 5.4709,
+    "G08": 4.7302,
+    "G09": 4.8919,
+    "G10": 2.4135,
+    "G11": 1.3684,
+    "G12": 2.233,
+    "H01": 0.9168,
+    "H02": 1.2301,
+    "H03": 0.7282,
+    "H04": 0.3723,
+    "H05": 0.6302,
+    "H06": 0.8451,
+    "H07": 0.3559,
+    "H08": 0.3205,
+    "H09": 0.3297,
+    "H10": 0.339
+  },
+  "groups": [
+    {
+      "name": "rows_GH_replicates",
+      "type": "replicate",
+      "wells": [
+        "G01",
+        "G02",
+        "G03"
+      ],
+      "incomplete": false,
+      "missing_wells": [],
+      "note": null,
+      "source": "plate_map",
+      "ratios": [
+        6.4129,
+        6.5569,
+        6.4125
+      ],
+      "mean_ratio": 6.4608,
+      "sd_ratio": 0.0832,
+      "flags": [],
+      "cv": 0.0129,
+      "summary": "replicates: mean ratio 6.4608, CV 1.3%"
+    },
+    {
+      "name": "replace_smi5_fm_finetune_concentrations",
+      "type": "series",
+      "wells": [
+        "H01",
+        "G12",
+        "G11",
+        "G10",
+        "G09",
+        "G08",
+        "G07",
+        "G06",
+        "G05",
+        "G04"
+      ],
+      "incomplete": false,
+      "missing_wells": [],
+      "note": null,
+      "source": "plate_map",
+      "ratios": [
+        0.9168,
+        2.233,
+        1.3684,
+        2.4135,
+        4.8919,
+        4.7302,
+        5.4709,
+        5.5441,
+        5.5511,
+        5.7322
+      ],
+      "mean_ratio": 3.8852,
+      "sd_ratio": 1.9213,
+      "flags": [],
+      "breakpoint_index": 2,
+      "r2_trace": [
+        {
+          "index": 2,
+          "r2": 0.114
+        }
+      ],
+      "best_pre_transition_r2": null,
+      "confidence": "low",
+      "summary": "transition between well G12 (index 1) and well G11 (index 2)"
+    },
+    {
+      "name": "rows_GH_baseline",
+      "type": "baseline",
+      "wells": [
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10"
+      ],
+      "incomplete": false,
+      "missing_wells": [],
+      "note": "flat across all nine wells by design (control group)",
+      "source": "plate_map",
+      "ratios": [
+        1.2301,
+        0.7282,
+        0.3723,
+        0.6302,
+        0.8451,
+        0.3559,
+        0.3205,
+        0.3297,
+        0.339
+      ],
+      "mean_ratio": 0.5723,
+      "sd_ratio": 0.3159,
+      "flags": [],
+      "summary": "baseline: mean ratio 0.5723"
+    }
+  ],
+  "ai_review": {
+    "status": "skipped",
+    "reason": "no ANTHROPIC_API_KEY configured"
+  }
+}
